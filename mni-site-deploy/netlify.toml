@@ -1,0 +1,44 @@
+[build]
+  command = ""
+  functions = "netlify/functions"
+  publish = "."
+
+# ── Redirects for clean URLs ────────────────────────────
+[[redirects]]
+  from = "/apply"
+  to = "/applicant/apply.html"
+  status = 200
+
+[[redirects]]
+  from = "/status"
+  to = "/applicant/status.html"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/applicant/register.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/applicant/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/login.html"
+  status = 301
+
+# ── Security headers ────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

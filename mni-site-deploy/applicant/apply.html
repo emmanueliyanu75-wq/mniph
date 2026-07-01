@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Application — Engr. Mohammed Nasara Idris Philanthropist Home</title>
+  <meta name="description" content="Submit your application for JAMB sponsorship, scholarship, or other support programmes." />
+  <link rel="icon" href="/assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="/index.html" class="nav-logo">
+        <img src="/assets/logo.jpg" alt="Engr. Mohammed Nasara Idris Philanthropist Home logo" />
+        <div class="nav-logo-text">
+          <strong>Engr. M. N. Idris</strong>
+          <span>PHILANTHROPIST HOME</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/index.html" data-nav="home">Home</a>
+        <a href="/pages/about.html" data-nav="about">About</a>
+        <a href="/pages/vision-mission.html" data-nav="vision">Vision</a>
+        <a href="/pages/programs.html" data-nav="programs">Programs</a>
+        <a href="/pages/eligibility.html" data-nav="eligibility">Eligibility</a>
+        <a href="/pages/faq.html" data-nav="faq">FAQ</a>
+        <a href="/pages/contact.html" data-nav="contact">Contact</a>
+      </div>
+      <div class="nav-cta" style="display:flex; gap:8px;">
+        <a href="/applicant/status.html" class="btn btn-outline btn-sm">Status</a>
+        <a href="/applicant/login.html" class="btn btn-gold btn-sm">Apply Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="/index.html">Home</a>
+      <a href="/pages/about.html">About Us</a>
+      <a href="/pages/vision-mission.html">Vision &amp; Mission</a>
+      <a href="/pages/programs.html">Our Programs</a>
+      <a href="/pages/eligibility.html">Eligibility Criteria</a>
+      <a href="/pages/required-documents.html">Required Documents</a>
+      <a href="/pages/success-stories.html">Success Stories</a>
+      <a href="/pages/news.html">News &amp; Announcements</a>
+      <a href="/pages/gallery.html">Gallery</a>
+      <a href="/pages/faq.html">FAQ</a>
+      <a href="/pages/partners.html">Partners &amp; Sponsors</a>
+      <a href="/pages/contact.html">Contact Us</a>
+      <a href="/applicant/status.html">Check Application Status</a>
+      <a href="/applicant/login.html" class="btn btn-gold btn-block mobile-cta">Apply Now</a>
+    </div>
+  </nav>
+
+  <section style="padding-top:104px; padding-bottom:60px; background:var(--cream); min-height:100vh;">
+    <div class="container" style="max-width:760px;">
+
+      <div class="mb-8">
+        <a href="/applicant/dashboard.html" style="font-size:0.85rem; color:var(--muted);">&larr; Back to Dashboard</a>
+        <h1 class="mt-4" style="font-size:1.7rem;">New Application</h1>
+        <p class="mt-4">All fields marked <span class="req" style="color:var(--error);">*</span> are required. Your information is kept confidential.</p>
+      </div>
+
+      <!-- Portal closed state -->
+      <div id="portal-closed" class="card card-body text-center" style="display:none;">
+        <div class="program-icon prog-5" style="margin-inline:auto;"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div>
+        <h3 class="mb-4">Applications Are Currently Closed</h3>
+        <p style="font-size:0.9rem; margin-bottom:20px;">The application portal isn't open for this cycle yet. Please check back later.</p>
+        <a href="/applicant/dashboard.html" class="btn btn-primary">Return to Dashboard</a>
+      </div>
+
+      <form id="apply-form" novalidate>
+        <input type="hidden" id="program-id" />
+
+        <!-- Programme selection -->
+        <div class="card card-body mb-6">
+          <h3 class="mb-6"><span style="display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; align-items:center; justify-content:center; font-size:0.8rem; margin-right:8px;">1</span>Select Programme</h3>
+          <div class="form-group">
+            <label class="form-label" for="program-select">Programme You're Applying For <span class="req">*</span></label>
+            <select id="program-select" class="form-control" required></select>
+            <p class="form-error">Please select a programme.</p>
+          </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="card card-body mb-6">
+          <h3 class="mb-6"><span style="display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; align-items:center; justify-content:center; font-size:0.8rem; margin-right:8px;">2</span>Personal Information</h3>
+
+          <div class="form-group">
+            <label class="form-label" for="full-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="full-name" class="form-control" required />
+            <p class="form-error">Please enter your full name.</p>
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" class="form-control" required />
+              <p class="form-error">Please enter a valid email.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" class="form-control" required />
+              <p class="form-error">Please enter your phone number.</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="dob">Date of Birth <span class="req">*</span></label>
+              <input type="date" id="dob" class="form-control" required />
+              <p class="form-error">Please enter your date of birth.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gender">Gender <span class="req">*</span></label>
+              <select id="gender" class="form-control" required>
+                <option value="" disabled selected>Select</option>
+                <option>Female</option><option>Male</option>
+              </select>
+              <p class="form-error">Please select your gender.</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="state">State of Origin <span class="req">*</span></label>
+              <select id="state" class="form-control" required>
+                <option value="" disabled selected>Select your state</option>
+                <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT — Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option>
+              </select>
+              <p class="form-error">Please select your state.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lga">LGA <span class="req">*</span></label>
+              <input type="text" id="lga" class="form-control" required placeholder="Local Government Area" />
+              <p class="form-error">Please enter your LGA.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Info -->
+        <div class="card card-body mb-6">
+          <h3 class="mb-6"><span style="display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; align-items:center; justify-content:center; font-size:0.8rem; margin-right:8px;">3</span>Academic Information</h3>
+
+          <div class="form-group">
+            <label class="form-label" for="school">Current School / Institution <span class="req">*</span></label>
+            <input type="text" id="school" class="form-control" required placeholder="e.g. Government Secondary School, Kaduna" />
+            <p class="form-error">Please enter your school name.</p>
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="class-level">Class / Level <span class="req">*</span></label>
+              <input type="text" id="class-level" class="form-control" required placeholder="e.g. SS3 or 100 Level" />
+              <p class="form-error">Please enter your class or level.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jamb-reg">JAMB Reg. No. <span style="color:var(--muted); font-weight:400;">(if applicable)</span></label>
+              <input type="text" id="jamb-reg" class="form-control" placeholder="e.g. 12345678AB" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="income">Household Monthly Income <span class="req">*</span></label>
+            <select id="income" class="form-control" required>
+              <option value="" disabled selected>Select range</option>
+              <option>Below ₦30,000</option>
+              <option>₦30,000 – ₦70,000</option>
+              <option>₦70,000 – ₦150,000</option>
+              <option>Above ₦150,000</option>
+            </select>
+            <p class="form-error">Please select an income range.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="occupation">Parent/Guardian Occupation <span class="req">*</span></label>
+            <input type="text" id="occupation" class="form-control" required placeholder="e.g. Farmer, Trader, Civil Servant" />
+            <p class="form-error">Please enter parent/guardian occupation.</p>
+          </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="card card-body mb-6">
+          <h3 class="mb-6"><span style="display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; align-items:center; justify-content:center; font-size:0.8rem; margin-right:8px;">4</span>Upload Documents</h3>
+
+          <div class="form-group">
+            <label class="form-label">Means of Identification <span class="req">*</span></label>
+            <input type="file" id="doc-id" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" />
+            <label for="doc-id" class="file-drop" id="doc-id-label" style="display:block;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto 8px; color:var(--muted);"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <p style="font-size:0.85rem; color:var(--muted);">Click to upload ID (PDF/JPG/PNG, max 5MB)</p>
+            </label>
+            <p class="form-error" id="doc-id-error">Please upload your means of identification.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Recent Passport Photograph <span class="req">*</span></label>
+            <input type="file" id="doc-photo" accept=".jpg,.jpeg,.png" style="display:none;" />
+            <label for="doc-photo" class="file-drop" id="doc-photo-label" style="display:block;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto 8px; color:var(--muted);"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <p style="font-size:0.85rem; color:var(--muted);">Click to upload photo (JPG/PNG, max 2MB)</p>
+            </label>
+            <p class="form-error" id="doc-photo-error">Please upload a passport photograph.</p>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Proof of Current Enrolment <span class="req">*</span></label>
+            <input type="file" id="doc-enrol" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" />
+            <label for="doc-enrol" class="file-drop" id="doc-enrol-label" style="display:block;">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto 8px; color:var(--muted);"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <p style="font-size:0.85rem; color:var(--muted);">Click to upload (PDF/JPG/PNG, max 5MB)</p>
+            </label>
+            <p class="form-error" id="doc-enrol-error">Please upload proof of enrolment.</p>
+          </div>
+        </div>
+
+        <!-- Declaration -->
+        <div class="card card-body mb-6">
+          <h3 class="mb-6"><span style="display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; align-items:center; justify-content:center; font-size:0.8rem; margin-right:8px;">5</span>Declaration</h3>
+          <div class="alert alert-info mb-4" style="font-size:0.83rem;">
+            By submitting, I confirm all information provided is true and accurate. I understand that false information will result in disqualification.
+          </div>
+          <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+            <input type="checkbox" id="declaration" required style="margin-top:3px;" />
+            <span style="font-size:0.85rem; color:var(--muted);">I agree to the declaration above. <span class="req" style="color:var(--error);">*</span></span>
+          </label>
+          <p class="form-error" id="declaration-error">You must agree to the declaration.</p>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block btn-lg" id="apply-submit">Submit Application</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/logo.jpg" alt="MNI Philanthropist Home logo" />
+          <p>The Engr. Mohammed Nasara Idris Philanthropist Home exists to remove financial barriers to education for Nigerian students &mdash; through JAMB sponsorship, scholarships, mentorship and skills support.</p>
+          <div class="social-links mt-4">
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+            <a href="#" class="social-link" aria-label="X / Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.4 22H1.2l8.2-9.3L1 2h7.1l4.9 6.3L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.89 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.13s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 01-1.15 1.76 4.9 4.9 0 01-1.76 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 01-1.76-1.15 4.9 4.9 0 01-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 015.45 2.5c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2zm0 5a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-8.4a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/pages/about.html">About Us</a></li>
+            <li><a href="/pages/programs.html">Our Programs</a></li>
+            <li><a href="/pages/success-stories.html">Success Stories</a></li>
+            <li><a href="/pages/news.html">News &amp; Announcements</a></li>
+            <li><a href="/pages/gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Applicants</h4>
+          <ul>
+            <li><a href="/applicant/login.html">Apply Now</a></li>
+            <li><a href="/applicant/status.html">Check Status</a></li>
+            <li><a href="/pages/eligibility.html">Eligibility Criteria</a></li>
+            <li><a href="/pages/required-documents.html">Required Documents</a></li>
+            <li><a href="/pages/faq.html">FAQ</a></li>
+            <li><a href="/pages/guidelines.html">Download Guidelines</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@mniph.org">info@mniph.org</a></li>
+            <li><a href="tel:+2348000000000">+234 800 000 0000</a></li>
+            <li style="color:rgba(255,255,255,0.6); font-size:0.85rem;">Abuja, FCT &mdash; Nigeria</li>
+            <li><a href="/pages/contact.html">Contact Form &rarr;</a></li>
+            <li><a href="/pages/partners.html">Partners &amp; Sponsors</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Engr. Mohammed Nasara Idris Philanthropist Home. All rights reserved.</p>
+        <p><a href="/admin/login.html" style="color:rgba(255,255,255,0.35); font-size:0.8rem;">Admin Login</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+  <script>
+    const user = Session.require('applicant');
+    if (user) {
+      // Pre-fill known fields
+      document.getElementById('full-name').value = user.name || '';
+      document.getElementById('email').value = user.email || '';
+      document.getElementById('phone').value = user.phone || '';
+      document.getElementById('state').value = user.state || '';
+      document.getElementById('school').value = user.school || '';
+
+      // Portal status check
+      fetch('/.netlify/functions/portal-status').then(r => r.json()).then(d => {
+        if (d.open === false) {
+          document.getElementById('apply-form').style.display = 'none';
+          document.getElementById('portal-closed').style.display = 'block';
+        }
+      }).catch(() => {}); // fail open
+
+      // Populate programmes
+      const programs = DB.get('programs', []);
+      const select = document.getElementById('program-select');
+      select.innerHTML = '<option value="" disabled selected>Choose a programme</option>' +
+        programs.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+      const params = new URLSearchParams(window.location.search);
+      const preselect = params.get('program');
+      if (preselect) select.value = preselect;
+
+      // File upload labels
+      ['doc-id','doc-photo','doc-enrol'].forEach(id => {
+        document.getElementById(id).addEventListener('change', function() {
+          const label = document.getElementById(id + '-label');
+          if (this.files.length) {
+            label.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin:0 auto 6px; color:var(--success);"><path d="M5 13l4 4L19 7"/></svg><p style="font-size:0.85rem; color:var(--success); font-weight:600;">${this.files[0].name}</p>`;
+          }
+        });
+      });
+
+      document.getElementById('apply-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        let valid = validateForm(this);
+
+        // File checks
+        ['doc-id','doc-photo','doc-enrol'].forEach(id => {
+          const input = document.getElementById(id);
+          const err = document.getElementById(id + '-error');
+          if (!input.files.length) { err.classList.add('show'); valid = false; }
+          else { err.classList.remove('show'); }
+        });
+
+        if (!valid) { window.scrollTo({top:0, behavior:'smooth'}); return; }
+
+        const btn = document.getElementById('apply-submit');
+        setLoading(btn, true, 'Submitting…');
+
+        setTimeout(() => {
+          const appId = 'APP-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random()*9000);
+          const application = {
+            id: appId,
+            applicantId: user.id,
+            programId: document.getElementById('program-select').value,
+            status: 'Pending',
+            fullName: document.getElementById('full-name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            dob: document.getElementById('dob').value,
+            gender: document.getElementById('gender').value,
+            state: document.getElementById('state').value,
+            lga: document.getElementById('lga').value,
+            school: document.getElementById('school').value,
+            classLevel: document.getElementById('class-level').value,
+            jambRegNo: document.getElementById('jamb-reg').value,
+            income: document.getElementById('income').value,
+            occupation: document.getElementById('occupation').value,
+            documents: {
+              id: document.getElementById('doc-id').files[0]?.name || '',
+              photo: document.getElementById('doc-photo').files[0]?.name || '',
+              enrolment: document.getElementById('doc-enrol').files[0]?.name || '',
+            },
+            declaration: true,
+            submitted: new Date().toISOString(),
+            updated: new Date().toISOString(),
+            adminNote: '',
+          };
+          DB.push('applications', application);
+          sendSMS(application.phone, `Your application ${appId} has been received. We'll notify you once reviewed.`);
+          showToast('Application submitted! Reference: ' + appId, 'success', 5000);
+          setTimeout(() => window.location.href = `/applicant/dashboard.html`, 1600);
+        }, 800);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Applications — MNI Admin</title>
+  <link rel="icon" href="/assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css" />
+  <style>
+    body { background: var(--cream); }
+    .mobile-topbar { display:none; background:var(--navy); padding:14px 16px; align-items:center; justify-content:space-between; }
+    @media (max-width: 768px) {
+      .mobile-topbar { display:flex; }
+      .dashboard-main { padding-top:20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar" id="no-print">
+    <a href="/admin/dashboard.html" style="display:flex; align-items:center; gap:8px;">
+      <img src="/assets/logo.jpg" style="width:32px;height:32px;border-radius:50%;" alt="Logo" />
+      <span class="text-white" style="font-weight:800; font-size:0.85rem;">MNI Admin</span>
+    </a>
+    <button onclick="document.getElementById('admin-sidebar').classList.toggle('open')" style="background:none;border:none;cursor:pointer;">
+      <svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="dashboard-wrap">
+    <aside class="sidebar" id="admin-sidebar">
+      <div class="sidebar-logo">
+        <img src="/assets/logo.jpg" alt="Logo" />
+        <div class="sidebar-logo-text">
+          <strong>MNI Admin</strong>
+          <span>Philanthropist Home</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <a href="/admin/dashboard.html" class="sidebar-link" data-page="dashboard">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Dashboard
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Applications</div>
+        <a href="/admin/applicants.html" class="sidebar-link" data-page="applicants">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Manage Applicants
+        </a>
+        <a href="/admin/applications.html" class="sidebar-link" data-page="applications">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Approve / Reject
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Content</div>
+        <a href="/admin/programs.html" class="sidebar-link" data-page="programs">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l9-5-9-5-9 5 9 5z"/></svg>
+          Manage Programs
+        </a>
+        <a href="/admin/news.html" class="sidebar-link" data-page="news">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v8a2 2 0 01-2 2z"/></svg>
+          News &amp; Announcements
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Insights</div>
+        <a href="/admin/reports.html" class="sidebar-link" data-page="reports">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Reports &amp; Export
+        </a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">System</div>
+        <a href="/admin/admins.html" class="sidebar-link" data-page="admins">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 005 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 008.6 4.5h.09A1.65 1.65 0 0010 3.09V3a2 2 0 014 0v.09a1.65 1.65 0 001.51 1H15.6a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9c.18.39.55.65 1 .65H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Manage Administrators
+        </a>
+        <a href="/admin/messaging.html" class="sidebar-link" data-page="messaging">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Bulk SMS / Email
+        </a>
+        <a href="/admin/settings.html" class="sidebar-link" data-page="settings">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          Website Settings
+        </a>
+      </div>
+
+      <div style="padding:16px 20px 24px;">
+        <button onclick="adminLogout()" class="btn btn-outline btn-block btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.25);">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+      <div class="dash-topbar">
+        <h1>Applications</h1>
+        <div style="display:flex; gap:10px;">
+          <select id="filter-status" class="form-control" style="width:160px; padding:8px 12px; font-size:0.85rem;">
+            <option value="">All Statuses</option>
+            <option>Pending</option><option>Under Review</option>
+            <option>Approved</option><option>Rejected</option><option>Disbursed</option>
+          </select>
+          <select id="filter-prog" class="form-control" style="width:180px; padding:8px 12px; font-size:0.85rem;">
+            <option value="">All Programmes</option>
+          </select>
+          <input type="text" id="search-apps" class="form-control" placeholder="Search name / ID…" style="width:200px;" />
+        </div>
+      </div>
+
+      <div class="card card-body mb-4">
+        <div class="flex-between" style="flex-wrap:wrap; gap:10px;">
+          <p class="text-muted" style="font-size:0.85rem;" id="results-label">Loading…</p>
+          <div style="display:flex; gap:8px;">
+            <button onclick="bulkAction('Under Review')" class="btn btn-sm btn-outline" style="color:var(--blue); border-color:var(--blue);">Mark Selected: Under Review</button>
+            <button onclick="exportAppsCSV()" class="btn btn-sm btn-outline" style="color:var(--navy); border-color:var(--navy);">Export CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap" id="apps-table-wrap"></div>
+      </div>
+
+      <!-- Review Modal -->
+      <div class="modal-overlay" id="review-modal">
+        <div class="modal" style="max-width:600px;">
+          <div class="modal-header">
+            <span class="modal-title">Review Application</span>
+            <button class="modal-close" onclick="closeModal()"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg></button>
+          </div>
+          <div class="modal-body" id="modal-content"></div>
+          <div class="modal-footer">
+            <select id="modal-status" class="form-control" style="width:auto; flex:1;">
+              <option value="Pending">Pending</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Disbursed">Disbursed</option>
+            </select>
+            <textarea id="modal-note" class="form-control" placeholder="Admin note (optional)…" rows="2" style="flex:2; resize:none;"></textarea>
+            <button onclick="saveReview()" class="btn btn-primary">Save Decision</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+  <script src="/assets/admin.js"></script>
+  <script>
+    let currentAppId = null;
+    let selectedIds = new Set();
+    const badgeClass = {'Pending':'badge-pending','Under Review':'badge-review','Approved':'badge-approved','Rejected':'badge-rejected','Disbursed':'badge-disbursed'};
+    const programs = DB.get('programs', []);
+    const programMap = Object.fromEntries(programs.map(p => [p.id, p.name]));
+
+    // Populate program filter
+    const progSelect = document.getElementById('filter-prog');
+    programs.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.id; o.textContent = p.name;
+      progSelect.appendChild(o);
+    });
+
+    function getFilteredApps() {
+      let apps = DB.get('applications', []);
+      const statusF = document.getElementById('filter-status').value;
+      const progF = document.getElementById('filter-prog').value;
+      const search = document.getElementById('search-apps').value.toLowerCase();
+      if (statusF) apps = apps.filter(a => a.status === statusF);
+      if (progF) apps = apps.filter(a => a.programId === progF);
+      if (search) apps = apps.filter(a =>
+        (a.fullName||'').toLowerCase().includes(search) || a.id.toLowerCase().includes(search)
+      );
+      return apps.sort((a,b) => new Date(b.submitted) - new Date(a.submitted));
+    }
+
+    function renderTable() {
+      const apps = getFilteredApps();
+      document.getElementById('results-label').textContent = `${apps.length} application(s) found`;
+
+      if (!apps.length) {
+        document.getElementById('apps-table-wrap').innerHTML = '<div style="padding:48px; text-align:center;"><p class="text-muted">No applications match the current filters.</p></div>';
+        return;
+      }
+
+      document.getElementById('apps-table-wrap').innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="select-all" onchange="toggleAll(this.checked)" /></th>
+              <th>ID</th><th>Full Name</th><th>Programme</th><th>State</th><th>Date</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${apps.map(a => `
+              <tr>
+                <td><input type="checkbox" class="app-cb" data-id="${a.id}" ${selectedIds.has(a.id)?'checked':''} onchange="toggleSelect('${a.id}',this.checked)" /></td>
+                <td style="font-family:monospace; font-size:0.78rem; color:var(--navy); white-space:nowrap;">${a.id}</td>
+                <td style="font-weight:600;">${a.fullName||'—'}</td>
+                <td style="font-size:0.82rem;">${programMap[a.programId]||'N/A'}</td>
+                <td style="font-size:0.82rem;">${a.state||'—'}</td>
+                <td style="font-size:0.82rem; color:var(--muted); white-space:nowrap;">${fmtDate(a.submitted)}</td>
+                <td><span class="badge ${badgeClass[a.status]||'badge-pending'}">${a.status}</span></td>
+                <td><button onclick="openReview('${a.id}')" class="btn btn-sm btn-primary">Review</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function toggleAll(checked) {
+      document.querySelectorAll('.app-cb').forEach(cb => { cb.checked = checked; toggleSelect(cb.dataset.id, checked); });
+    }
+    function toggleSelect(id, checked) {
+      if (checked) selectedIds.add(id); else selectedIds.delete(id);
+    }
+
+    function openReview(id) {
+      currentAppId = id;
+      const apps = DB.get('applications', []);
+      const applicants = DB.get('applicants', []);
+      const app = apps.find(a => a.id === id);
+      if (!app) return;
+      const applicant = applicants.find(a => a.id === app.applicantId) || {};
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="grid-2" style="gap:8px; font-size:0.85rem;">
+          <div><strong>Application ID</strong><br/><span style="font-family:monospace; color:var(--navy);">${app.id}</span></div>
+          <div><strong>Programme</strong><br/>${programMap[app.programId]||'N/A'}</div>
+          <div><strong>Full Name</strong><br/>${app.fullName||applicant.name||'—'}</div>
+          <div><strong>Email</strong><br/>${app.email||applicant.email||'—'}</div>
+          <div><strong>Phone</strong><br/>${app.phone||applicant.phone||'—'}</div>
+          <div><strong>State / LGA</strong><br/>${app.state||'—'} / ${app.lga||'—'}</div>
+          <div><strong>School</strong><br/>${app.school||'—'}</div>
+          <div><strong>Class/Level</strong><br/>${app.classLevel||'—'}</div>
+          <div><strong>JAMB Reg. No.</strong><br/><span style="font-family:monospace;">${app.jambRegNo||'Not provided'}</span></div>
+          <div><strong>Income Range</strong><br/>${app.income||'—'}</div>
+          <div><strong>Parent Occupation</strong><br/>${app.occupation||'—'}</div>
+          <div><strong>Date Submitted</strong><br/>${fmtDateTime(app.submitted)}</div>
+        </div>
+        ${app.adminNote ? `<div class="alert alert-info mt-4" style="font-size:0.82rem;"><strong>Previous note:</strong> ${app.adminNote}</div>` : ''}
+        <div class="divider"></div>
+        <div style="font-size:0.82rem; color:var(--muted);">
+          <strong>Documents uploaded:</strong> ${app.documents ? Object.values(app.documents).filter(Boolean).join(', ') || 'None' : 'None on record'}
+        </div>
+      `;
+
+      document.getElementById('modal-status').value = app.status;
+      document.getElementById('modal-note').value = app.adminNote || '';
+      document.getElementById('review-modal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('review-modal').classList.remove('open'); currentAppId = null; }
+
+    function saveReview() {
+      if (!currentAppId) return;
+      const newStatus = document.getElementById('modal-status').value;
+      const note = document.getElementById('modal-note').value.trim();
+      const apps = DB.get('applications', []);
+      const idx = apps.findIndex(a => a.id === currentAppId);
+      if (idx > -1) {
+        const prev = apps[idx].status;
+        apps[idx].status = newStatus;
+        apps[idx].adminNote = note;
+        apps[idx].updated = new Date().toISOString();
+        DB.set('applications', apps);
+
+        // Simulate notification
+        if (prev !== newStatus) {
+          const phone = apps[idx].phone || '';
+          sendSMS(phone, `Your application ${currentAppId} has been updated to: ${newStatus}.`);
+        }
+
+        showToast('Application updated to: ' + newStatus, 'success');
+        closeModal();
+        renderTable();
+      }
+    }
+
+    function bulkAction(status) {
+      if (!selectedIds.size) { showToast('No applications selected.', 'error'); return; }
+      const apps = DB.get('applications', []);
+      selectedIds.forEach(id => {
+        const idx = apps.findIndex(a => a.id === id);
+        if (idx > -1) { apps[idx].status = status; apps[idx].updated = new Date().toISOString(); }
+      });
+      DB.set('applications', apps);
+      selectedIds.clear();
+      showToast(`${selectedIds.size || 'Selected'} applications updated to: ${status}`, 'success');
+      renderTable();
+    }
+
+    function exportAppsCSV() {
+      const apps = getFilteredApps().map(a => ({
+        ID: a.id, Name: a.fullName||'', Email: a.email||'', Phone: a.phone||'',
+        Programme: programMap[a.programId]||'', State: a.state||'', LGA: a.lga||'',
+        School: a.school||'', ClassLevel: a.classLevel||'', JAMBReg: a.jambRegNo||'',
+        Income: a.income||'', Status: a.status, Submitted: fmtDate(a.submitted),
+      }));
+      exportToCSV('applications_' + new Date().toISOString().slice(0,10) + '.csv', apps);
+    }
+
+    // Highlight row from URL param
+    const params = new URLSearchParams(window.location.search);
+    const highlightId = params.get('id');
+    if (highlightId) setTimeout(() => openReview(highlightId), 400);
+
+    ['filter-status','filter-prog','search-apps'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTable);
+    });
+    document.getElementById('review-modal').addEventListener('click', e => {
+      if (e.target.id === 'review-modal') closeModal();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

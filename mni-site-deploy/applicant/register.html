@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Engr. Mohammed Nasara Idris Philanthropist Home</title>
+  <meta name="description" content="Create your free applicant account to apply for JAMB sponsorship, scholarships and more." />
+  <link rel="icon" href="/assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="/index.html" class="nav-logo">
+        <img src="/assets/logo.jpg" alt="Engr. Mohammed Nasara Idris Philanthropist Home logo" />
+        <div class="nav-logo-text">
+          <strong>Engr. M. N. Idris</strong>
+          <span>PHILANTHROPIST HOME</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/index.html" data-nav="home">Home</a>
+        <a href="/pages/about.html" data-nav="about">About</a>
+        <a href="/pages/vision-mission.html" data-nav="vision">Vision</a>
+        <a href="/pages/programs.html" data-nav="programs">Programs</a>
+        <a href="/pages/eligibility.html" data-nav="eligibility">Eligibility</a>
+        <a href="/pages/faq.html" data-nav="faq">FAQ</a>
+        <a href="/pages/contact.html" data-nav="contact">Contact</a>
+      </div>
+      <div class="nav-cta" style="display:flex; gap:8px;">
+        <a href="/applicant/status.html" class="btn btn-outline btn-sm">Status</a>
+        <a href="/applicant/login.html" class="btn btn-gold btn-sm">Apply Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="/index.html">Home</a>
+      <a href="/pages/about.html">About Us</a>
+      <a href="/pages/vision-mission.html">Vision &amp; Mission</a>
+      <a href="/pages/programs.html">Our Programs</a>
+      <a href="/pages/eligibility.html">Eligibility Criteria</a>
+      <a href="/pages/required-documents.html">Required Documents</a>
+      <a href="/pages/success-stories.html">Success Stories</a>
+      <a href="/pages/news.html">News &amp; Announcements</a>
+      <a href="/pages/gallery.html">Gallery</a>
+      <a href="/pages/faq.html">FAQ</a>
+      <a href="/pages/partners.html">Partners &amp; Sponsors</a>
+      <a href="/pages/contact.html">Contact Us</a>
+      <a href="/applicant/status.html">Check Application Status</a>
+      <a href="/applicant/login.html" class="btn btn-gold btn-block mobile-cta">Apply Now</a>
+    </div>
+  </nav>
+
+  <section class="section" style="padding-top:140px; padding-bottom:80px; background:var(--cream); min-height:100vh;">
+    <div class="container" style="max-width:480px;">
+      <div class="text-center mb-8">
+        <img src="/assets/logo.jpg" alt="MNI Philanthropist Home" style="width:64px; height:64px; border-radius:50%; margin-bottom:16px; border:3px solid #fff; box-shadow:var(--shadow-md);" />
+        <h1 style="font-size:1.7rem;">Create Your Account</h1>
+        <p class="mt-4">Register once to apply for any programme and track your status.</p>
+      </div>
+
+      <div class="card card-body">
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="r-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="r-name" class="form-control" required placeholder="e.g. Fatima Bello" />
+            <p class="form-error">Please enter your full name.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="r-email" class="form-control" required placeholder="you@example.com" />
+            <p class="form-error">Please enter a valid email address.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r-phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="r-phone" class="form-control" required placeholder="080XXXXXXXX" />
+            <p class="form-error">Please enter your phone number.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r-password">Password <span class="req">*</span></label>
+            <input type="password" id="r-password" class="form-control" required placeholder="Minimum 6 characters" minlength="6" />
+            <p class="form-error">Password must be at least 6 characters.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="r-password2">Confirm Password <span class="req">*</span></label>
+            <input type="password" id="r-password2" class="form-control" required placeholder="Re-enter your password" />
+            <p class="form-error">Passwords do not match.</p>
+          </div>
+
+          <label style="display:flex; align-items:flex-start; gap:10px; margin-bottom:20px; cursor:pointer;">
+            <input type="checkbox" id="r-terms" required style="margin-top:3px;" />
+            <span style="font-size:0.83rem; color:var(--muted);">I agree to provide accurate information and understand false details may disqualify my application.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="register-submit">Create Account</button>
+        </form>
+
+        <div class="divider"></div>
+        <p class="text-center" style="font-size:0.88rem;">Already have an account? <a href="/applicant/login.html" style="font-weight:700;">Log in</a></p>
+      </div>
+
+      <p class="text-center mt-6"><a href="/index.html" style="font-size:0.85rem; color:var(--muted);">&larr; Back to Home</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/logo.jpg" alt="MNI Philanthropist Home logo" />
+          <p>The Engr. Mohammed Nasara Idris Philanthropist Home exists to remove financial barriers to education for Nigerian students &mdash; through JAMB sponsorship, scholarships, mentorship and skills support.</p>
+          <div class="social-links mt-4">
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+            <a href="#" class="social-link" aria-label="X / Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.4 22H1.2l8.2-9.3L1 2h7.1l4.9 6.3L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.89 1.1 1.15 1.76.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.13s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 01-1.15 1.76 4.9 4.9 0 01-1.76 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 01-1.76-1.15 4.9 4.9 0 01-1.15-1.76c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76A4.9 4.9 0 015.45 2.5c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2zm0 5a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-8.4a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/pages/about.html">About Us</a></li>
+            <li><a href="/pages/programs.html">Our Programs</a></li>
+            <li><a href="/pages/success-stories.html">Success Stories</a></li>
+            <li><a href="/pages/news.html">News &amp; Announcements</a></li>
+            <li><a href="/pages/gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Applicants</h4>
+          <ul>
+            <li><a href="/applicant/login.html">Apply Now</a></li>
+            <li><a href="/applicant/status.html">Check Status</a></li>
+            <li><a href="/pages/eligibility.html">Eligibility Criteria</a></li>
+            <li><a href="/pages/required-documents.html">Required Documents</a></li>
+            <li><a href="/pages/faq.html">FAQ</a></li>
+            <li><a href="/pages/guidelines.html">Download Guidelines</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@mniph.org">info@mniph.org</a></li>
+            <li><a href="tel:+2348000000000">+234 800 000 0000</a></li>
+            <li style="color:rgba(255,255,255,0.6); font-size:0.85rem;">Abuja, FCT &mdash; Nigeria</li>
+            <li><a href="/pages/contact.html">Contact Form &rarr;</a></li>
+            <li><a href="/pages/partners.html">Partners &amp; Sponsors</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Engr. Mohammed Nasara Idris Philanthropist Home. All rights reserved.</p>
+        <p><a href="/admin/login.html" style="color:rgba(255,255,255,0.35); font-size:0.8rem;">Admin Login</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('r-name').value.trim();
+      const email = document.getElementById('r-email').value.trim().toLowerCase();
+      const phone = document.getElementById('r-phone').value.trim();
+      const password = document.getElementById('r-password').value;
+      const password2 = document.getElementById('r-password2').value;
+
+      let valid = validateForm(this);
+
+      const pwField = document.getElementById('r-password2');
+      const pwErr = pwField.closest('.form-group').querySelector('.form-error');
+      if (password !== password2) {
+        pwField.classList.add('error'); pwErr.classList.add('show'); valid = false;
+      } else {
+        pwField.classList.remove('error'); pwErr.classList.remove('show');
+      }
+
+      if (!valid) return;
+
+      // Check for existing account
+      const applicants = DB.get('applicants', []);
+      if (applicants.some(a => a.email === email)) {
+        showToast('An account with this email already exists. Please log in instead.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('register-submit');
+      setLoading(btn, true, 'Creating account…');
+
+      setTimeout(() => {
+        const newApplicant = {
+          id: uid('app'),
+          name, email, phone, password, role: 'applicant',
+          state: '', dob: '', gender: '', school: '', lga: '',
+          created: new Date().toISOString()
+        };
+        DB.push('applicants', newApplicant);
+        Session.set(newApplicant);
+        showToast('Account created successfully! Redirecting…', 'success');
+        sendSMS(phone, `Welcome to MNI Philanthropist Home, ${name}! Your account has been created.`);
+        setTimeout(() => window.location.href = '/applicant/dashboard.html', 1200);
+      }, 600);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "mni-philanthropist-home-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify Functions for MNI Philanthropist Home portal",
+  "dependencies": {
+    "@airtable/airtable": "^0.12.2",
+    "node-fetch": "^2.7.0"
+  }
+}
